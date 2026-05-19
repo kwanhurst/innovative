@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovative Fix | Build a Better Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #162d52;
+    --gold: #C9913D;
+    --gold-light: #E8B86D;
+    --gold-pale: #F5E6CC;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --gray-light: #F0EDE8;
+    --gray-mid: #9E9890;
+    --gray-dark: #4A4540;
+    --text: #1A1512;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --shadow-card: 0 2px 24px rgba(11,31,58,0.08);
+    --shadow-elevated: 0 8px 40px rgba(11,31,58,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--cream);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,31,58,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,145,61,0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    text-transform: uppercase !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(201,145,61,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,145,61,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-accent {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,145,61,0.12) 0%, transparent 70%);
+    top: -100px; right: -150px;
+    pointer-events: none;
+  }
+
+  .hero-accent-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(22,45,82,0.8) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,145,61,0.12);
+    border: 1px solid rgba(201,145,61,0.3);
+    color: var(--gold-light);
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 600;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 400;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem; font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s;
+  }
+  .hero-card:hover { border-color: rgba(201,145,61,0.4); }
+
+  .hero-card-icon {
+    width: 40px; height: 40px;
+    background: rgba(201,145,61,0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.8rem;
+  }
+  .hero-card-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+  .hero-card p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .hero-card-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--white);
+    border-top: 3px solid var(--gold);
+    padding: 1.5rem 5%;
+    display: flex; align-items: center; justify-content: center; gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-bar-label {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--gray-mid);
+    white-space: nowrap;
+  }
+  .trust-badges {
+    display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .trust-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; font-weight: 600; color: var(--navy);
+  }
+  .trust-badge-icon {
+    width: 32px; height: 32px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .trust-badge-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 2px; background: var(--gold);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+
+  .about-content p {
+    font-size: 1rem; color: var(--gray-dark); line-height: 1.8;
+    margin-top: 1.25rem;
+  }
+
+  .about-highlight {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border-left: 4px solid var(--gold);
+  }
+  .about-highlight p {
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 0.95rem !important;
+    font-style: italic;
+  }
+
+  .about-pillars {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .pillar {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--white);
+    border: 1px solid rgba(11,31,58,0.08);
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .pillar:hover {
+    box-shadow: var(--shadow-card);
+    border-color: rgba(201,145,61,0.3);
+  }
+  .pillar-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--gold-pale);
+    min-width: 36px; line-height: 1;
+  }
+  .pillar h4 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .pillar p { font-size: 0.83rem; color: var(--gray-mid); line-height: 1.5; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--navy); }
+  .services h2 { color: var(--white); }
+  .services .section-label { color: var(--gold-light); }
+  .services .section-label::before { background: var(--gold-light); }
+
+  .services-intro {
+    font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 580px;
+    margin-top: 0.75rem; margin-bottom: 3rem;
+    line-height: 1.7; font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(201,145,61,0.4);
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(201,145,61,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.6rem;
+  }
+  .service-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+  .service-card .service-price {
+    margin-top: 1.25rem; padding-top: 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--gold-light);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .service-card ul {
+    list-style: none; margin-top: 0.75rem;
+  }
+  .service-card ul li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.55);
+    padding: 0.3rem 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-card ul li::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── WHY US ── */
+  .why { background: var(--cream); }
+
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 3rem;
+  }
+  .why-item {
+    text-align: center; padding: 2rem 1.5rem;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid rgba(11,31,58,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+
+  .why-item-icon {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--gold-pale), #EDD9B0);
+    border-radius: 50%; margin: 0 auto 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-item-icon svg { width: 26px; height: 26px; stroke: var(--navy); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .why-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+  .why-item p { font-size: 0.85rem; color: var(--gray-mid); line-height: 1.65; }
+
+  /* ── NAICS ── */
+  .naics {
+    background: var(--gray-light);
+    padding: 40px 5%;
+    text-align: center;
+  }
+  .naics-inner { max-width: 700px; margin: 0 auto; }
+  .naics-inner p { font-size: 0.85rem; color: var(--gray-mid); margin-bottom: 1rem; }
+  .naics-codes {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .naics-badge {
+    background: var(--navy);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.78rem; font-weight: 500;
+    padding: 0.4rem 0.9rem; border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 3rem;
+  }
+  .testimonial {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1.75rem;
+    border-left: 3px solid var(--gold);
+    position: relative;
+  }
+  .testimonial-quote {
+    font-size: 3rem; font-family: var(--font-display); color: var(--gold-pale);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .testimonial p {
+    font-size: 0.9rem; color: var(--gray-dark);
+    line-height: 1.7; font-style: italic;
+    margin-bottom: 1.25rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .testimonial-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+    color: var(--gold); flex-shrink: 0;
+  }
+  .testimonial-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .testimonial-role { font-size: 0.78rem; color: var(--gray-mid); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--navy); }
+  .contact h2 { color: var(--white); }
+  .contact .section-label { color: var(--gold-light); }
+  .contact .section-label::before { background: var(--gold-light); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    margin-top: 3rem; align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contact-info p {
+    color: rgba(255,255,255,0.6); line-height: 1.8; font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(201,145,61,0.12); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-detail-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-detail-text { display: flex; flex-direction: column; }
+  .contact-detail-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.2rem; }
+  .contact-detail-value { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  input, textarea, select {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    color: var(--white);
+    width: 100%;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.35); }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  textarea { min-height: 130px; resize: vertical; }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 700;
+    padding: 0.9rem 2rem;
+    border: none; border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    text-align: center;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070F1E;
+    color: rgba(255,255,255,0.4);
+    padding: 2.5rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.8rem; }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  footer a:hover { color: var(--gold); }
+  .footer-links { display: flex; gap: 1.5rem; }
+
+  /* ── STICKY MOBILE CTA ── */
+  .sticky-cta {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+    background: var(--navy);
+    border-top: 2px solid var(--gold);
+    padding: 1rem 5%;
+    flex-direction: column; gap: 0.5rem;
+  }
+  .sticky-cta p { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+  .sticky-cta .btn-primary { width: 100%; justify-content: center; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.25rem; }
+    .nav-links { display: none; flex-direction: column; position: fixed; top: 68px; left: 0; right: 0; background: var(--navy); padding: 1.5rem 5%; gap: 1.25rem; border-bottom: 1px solid rgba(201,145,61,0.2); }
+    .nav-links.open { display: flex; }
+    .nav-hamburger { display: flex; }
+    .sticky-cta { display: flex; }
+    body { padding-bottom: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Innovative<span>Fix</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow fade-up">Sarasota, FL · Since 2020</div>
+      <h1 class="fade-up delay-1">Build a <em>Better</em><br>Business — Together</h1>
+      <p class="hero-sub fade-up delay-2">Innovative Fix is your strategic partner in process management, web solutions, and business organization. Military discipline meets corporate expertise to drive your growth.</p>
+      <div class="hero-ctas fade-up delay-3">
+        <a href="#contact" class="btn-primary">
+          Get a Free Business Review
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div>
+          <span class="hero-stat-num">20+</span>
+          <span class="hero-stat-label">Years Combined Experience</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">SDVOSB</span>
+          <span class="hero-stat-label">Veteran-Owned Business</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">CISSP</span>
+          <span class="hero-stat-label">Certified Professionals</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-row">
+        <div class="hero-card fade-up delay-2">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          </div>
+          <h3>Web Design</h3>
+          <p>Custom sites that generate leads and serve customers</p>
+        </div>
+        <div class="hero-card fade-up delay-3">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Operations</h3>
+          <p>Streamlined processes for measurable efficiency</p>
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card fade-up delay-3">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Strategy</h3>
+          <p>Long-range planning tailored to your business model</p>
+        </div>
+        <div class="hero-card fade-up delay-4">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Risk Analysis</h3>
+          <p>Identify gaps before they become costly problems</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-bar-label">Trusted &amp; Certified</span>
+  <div class="trust-badges">
+    <div class="trust-badge">
+      <div class="trust-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      CISSP Certified
+    </div>
+    <div class="trust-badge">
+      <div class="trust-badge-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      SDVOSB Verified
+    </div>
+    <div class="trust-badge">
+      <div class="trust-badge-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      Military Expertise
+    </div>
+    <div class="trust-badge">
+      <div class="trust-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      Corporate Experience
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-content">
+        <span class="section-label">About Us</span>
+        <h2>Your Strategic Business Partner</h2>
+        <p>Today's economy demands attention to detail in every area of your company. Innovative Fix evaluates your existing business processes to determine the most effective solutions — simplifying operations, reducing waste, and positioning your business for growth.</p>
+        <div class="about-highlight">
+          <p>"Our staff is our competitive advantage. Innovative Fix is comprised of individuals with prior corporate and military experience — business professionals who understand corporate needs with the discipline to deliver effective solutions."</p>
+        </div>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <div>
+            <h4>Time Efficiency</h4>
+            <p>We specialize in helping you manage the time required to operate your business effectively — from web presence to internal workflows.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <div>
+            <h4>Data-Driven Operations</h4>
+            <p>We track internal operations and provide analyses that capture valuable data — keeping your operations in check and improving continuously.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <div>
+            <h4>Scalable Transitions</h4>
+            <p>As you grow, we help you implement time-saving, web-based solutions that transition seamlessly from one stage to the next.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">04</span>
+          <div>
+            <h4>Foundational Expertise</h4>
+            <p>Adapting to change is essential — but foundational business expertise never goes out of style. We provide both.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <span class="section-label">Our Services</span>
+    <h2>Full-Service Business Support</h2>
+    <p class="services-intro">Innovative Fix is your strategic business partner with industry insight in process management, web solutions, and business organization — tailored to where your company is today and where it's headed.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Web Design</h3>
+        <p>An informative, operational website gives potential customers exactly what they need to start the ball rolling. We build sites that work for your business 24/7.</p>
+        <ul>
+          <li>New Business Launch</li>
+          <li>Existing Business Refresh</li>
+          <li>Web Marketing Integration</li>
+        </ul>
+        <div class="service-price">Custom Pricing · Project-Based</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </div>
+        <h3>Web Maintenance</h3>
+        <p>Your website needs ongoing care. We handle updates, maintenance, and project management so you can focus on running your business — not maintaining it.</p>
+        <ul>
+          <li>Content & Web Updates</li>
+          <li>Ongoing Technical Maintenance</li>
+          <li>Project Management</li>
+        </ul>
+        <div class="service-price">$45 / Hour</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Process Management</h3>
+        <p>We analyze your internal operations to identify inefficiencies and implement solutions. From marketing support to business planning, we cover it all.</p>
+        <ul>
+          <li>Internal Operations Analysis</li>
+          <li>Marketing Support</li>
+          <li>Business Planning</li>
+          <li>Risk Analysis</li>
+        </ul>
+        <div class="service-price">Custom Pricing · Project-Based</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <h3>Risk Analysis</h3>
+        <p>Uncover vulnerabilities before they become costly. Our CISSP-certified professionals assess business risk across operations, technology, and market exposure.</p>
+        <ul>
+          <li>Operational Risk Assessment</li>
+          <li>Cybersecurity Posture Review</li>
+          <li>Mitigation Roadmap</li>
+        </ul>
+        <div class="service-price">Custom Pricing</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <h3>Social Media & Marketing</h3>
+        <p>Consistent, strategic social media presence builds brand equity and drives inbound leads. We help plan, execute, and optimize your digital marketing efforts.</p>
+        <ul>
+          <li>Social Media Strategy</li>
+          <li>Content Planning</li>
+          <li>Performance Tracking</li>
+        </ul>
+        <div class="service-price">Contact for Pricing</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Business Strategy & Planning</h3>
+        <p>Long-range planning using proven business models — adapted to the realities of your market. We deliver the foundational expertise you need, wrapped in modern strategy.</p>
+        <ul>
+          <li>Strategic Planning Sessions</li>
+          <li>Market Analysis</li>
+          <li>Growth Roadmapping</li>
+        </ul>
+        <div class="service-price">Custom Pricing</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="section-inner">
+    <span class="section-label">Why Innovative Fix</span>
+    <h2>The Combination That Delivers Results</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Military Discipline</h3>
+        <p>Our team includes veterans who bring structured, mission-focused execution to every engagement. Deadlines are commitments, not suggestions.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3>Corporate Experience</h3>
+        <p>Decades of prior corporate experience across diverse business models means we understand the complexity of scaling and sustaining a business.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>
+        </div>
+        <h3>True Partnership</h3>
+        <p>We're not a vendor — we're a partner. We grow alongside your business, adapting our support to match your evolving needs and goals.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Full-Service Scope</h3>
+        <p>From web design and maintenance to risk analysis and business planning — we cover the full spectrum of operational business support under one roof.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Time Recovery</h3>
+        <p>We specialize in recovering the time business owners lose to operational inefficiencies — so you can focus on leadership, not logistics.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h3>CISSP & SDVOSB Certified</h3>
+        <p>Certified expertise in cybersecurity and recognized as a Service-Disabled Veteran-Owned Small Business — credentials that matter when you work with government and enterprise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAICS -->
+<div class="naics">
+  <div class="naics-inner">
+    <p>Federal &amp; Government Contract Capabilities — NAICS Codes</p>
+    <div class="naics-codes">
+      <span class="naics-badge">541511 · Custom Computer Programming</span>
+      <span class="naics-badge">541512 · Computer Systems Design</span>
+      <span class="naics-badge">541613 · Marketing Consulting</span>
+      <span class="naics-badge">541614 · Process &amp; Logistics Consulting</span>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <span class="section-label">Client Testimonials</span>
+    <h2>What Our Clients Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <p>Innovative Fix completely transformed how we manage our operations. The process review they conducted saved us hours every week and identified risks we didn't even know existed.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RJ</div>
+          <div>
+            <div class="testimonial-name">Robert J.</div>
+            <div class="testimonial-role">Operations Director, Healthcare Services</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <p>The team built our website from scratch and it's been our best marketing tool ever since. Professional, functional, and exactly what our customers needed to reach us.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MS</div>
+          <div>
+            <div class="testimonial-name">Maria S.</div>
+            <div class="testimonial-role">Founder, Local Retail Business</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <p>I was skeptical at first, but their business planning process opened my eyes to what we were missing. Six months later, we're hitting numbers we didn't think possible.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TW</div>
+          <div>
+            <div class="testimonial-name">Thomas W.</div>
+            <div class="testimonial-role">CEO, Construction Company</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <span class="section-label">Get Started</span>
+    <h2>Request a Free Business Review</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Ready to build a better business? Our team is standing by to evaluate your operations and provide a no-obligation business review. We'll identify your biggest opportunities in the first conversation.</p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Location</span>
+            <span class="contact-detail-value">Sarasota, FL</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 012 1.18a2 2 0 012-2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 6a16 16 0 006.29 6.29l1.1-1.1a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 13.5v3.42z"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Phone</span>
+            <span class="contact-detail-value">Office: +1 (941) 341-9571</span>
+            <span class="contact-detail-value">Mobile: +1 (813) 857-5921</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Email</span>
+            <span class="contact-detail-value">contact@innovativefix.com</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Hours</span>
+            <span class="contact-detail-value">Mon–Fri: 8:30 AM – 5:00 PM</span>
+            <span class="contact-detail-value">Saturday: By Appointment</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <input type="tel" placeholder="Phone Number (optional)">
+        <input type="text" placeholder="Company Name (optional)">
+        <textarea placeholder="Tell us about your business and what you're looking to improve…"></textarea>
+        <button type="submit" class="form-submit">Send My Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">Innovative<span>Fix</span>, LLC</a>
+  <p>© 2025 Innovative Fix, LLC · Sarasota, FL · All rights reserved</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="mailto:contact@innovativefix.com">contact@innovativefix.com</a>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta">
+  <p>Ready to build a better business?</p>
+  <a href="#contact" class="btn-primary">Get a Free Business Review →</a>
+</div>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Message Sent! We\'ll be in touch soon.';
+    btn.style.background = '#2D6A4F';
+    btn.style.color = '#fff';
+    btn.disabled = true;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.why-item, .service-card, .testimonial, .pillar').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.why-item, .service-card, .testimonial, .pillar').forEach(el => {
+    scrollObserver.observe(el);
+  });
+</script>
+</body>
+</html>
